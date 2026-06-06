@@ -75,16 +75,16 @@ require (
 	golang.org/x/text v0.29.0 // indirect
 	google.golang.org/protobuf v1.36.9 // indirect
 	gopkg.in/alexcesaro/quotedprintable.v3 v3.0.0-20150716171945-2caba252f4dc // indirect
+	gopkg.in/gomail.v2 v2.0.0-20160411212932-81ebce5c23df // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
 require (
-	github.com/glodb/keel v0.1.1
+	github.com/glodb/keel v0.1.2
 	github.com/googollee/go-socket.io v1.7.0
 	github.com/nats-io/nats.go v1.32.0
 	github.com/prometheus/client_golang v1.22.0
 	go.uber.org/zap v1.27.0
-	gopkg.in/gomail.v2 v2.0.0-20160411212932-81ebce5c23df
 )
 
-replace github.com/glodb/keel => ../keel
+//replace github.com/glodb/keel => ../keel
