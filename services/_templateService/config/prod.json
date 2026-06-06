@@ -1,0 +1,14 @@
+{
+    "serviceLBName": "/template",
+    "microServiceName": "templateService",
+    "address": "localhost:8080",
+    "serviceLogName": "template",
+    "publishingTopics": [
+    ],
+    "subscribedTopics": {
+    },
+    "rpcRequestTopics":[
+    ],
+    "rpcSubscrtibedTopics": {
+    }
+}

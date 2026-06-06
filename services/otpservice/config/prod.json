@@ -1,0 +1,14 @@
+{
+    "serviceLBName": "/otp",
+    "microServiceName": "otpService",
+    "address": "localhost:8085",
+    "serviceLogName": "otp",
+    "subscribedTopics": {
+        "keel-code.handle-otp": "HandleOTP"
+    },
+    "publishingTopics": [],
+    "rpcRequestTopics": [],
+    "rpcSubscribedTopics": {
+        "keel-code.handle-larger-otp": "HandleLargerOTP"
+    }
+}

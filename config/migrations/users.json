@@ -1,0 +1,53 @@
+[
+  {
+    "userId": "usr_admin_001",
+    "name": "Admin User",
+    "email": "admin@example.com",
+    "userName": "admin",
+    "phone": "+10000000001",
+    "password": "$2a$10$ZVCPd.sfvxHAE/J01NnFHORL0s5bnaB..ZGgbpBF6aIT0G1KYWlbK",
+    "status": "active",
+    "role": "admin",
+    "isVerified": true,
+    "emailVerified": true,
+    "phoneVerified": true,
+    "language": "en",
+    "timezone": "UTC",
+    "createdAt": 1748000000,
+    "updatedAt": 1748000000
+  },
+  {
+    "userId": "usr_mod_001",
+    "name": "Moderator User",
+    "email": "moderator@example.com",
+    "userName": "moderator",
+    "phone": "+10000000002",
+    "password": "$2a$10$RWtz1WMIBUoVbe2ElIsUieU8XXHFUeBS9prIWgw8S6Y7ep0klB6Jy",
+    "status": "active",
+    "role": "moderator",
+    "isVerified": true,
+    "emailVerified": true,
+    "phoneVerified": false,
+    "language": "en",
+    "timezone": "UTC",
+    "createdAt": 1748000001,
+    "updatedAt": 1748000001
+  },
+  {
+    "userId": "usr_test_001",
+    "name": "Test User",
+    "email": "test@example.com",
+    "userName": "testuser",
+    "phone": "+10000000003",
+    "password": "$2a$10$qJVjDpJ2KZRQ9FuepZFMNe98h/d7A6ZIvn5KFQIkJRI4ieXo8deiO",
+    "status": "active",
+    "role": "user",
+    "isVerified": false,
+    "emailVerified": false,
+    "phoneVerified": false,
+    "language": "en",
+    "timezone": "UTC",
+    "createdAt": 1748000002,
+    "updatedAt": 1748000002
+  }
+]

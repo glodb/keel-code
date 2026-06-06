@@ -1,0 +1,11 @@
+{
+    "serviceLBName": "/ws",
+    "microServiceName": "websocketService",
+    "address": "localhost:8090",
+    "serviceLogName": "websocket",
+    "socketAddress": "localhost:8090",
+    "publishingTopics": [],
+    "subscribedTopics": {},
+    "rpcRequestTopics": [],
+    "rpcSubscribedTopics": {}
+}

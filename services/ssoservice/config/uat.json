@@ -1,0 +1,18 @@
+{
+    "serviceLBName": "/sso",
+    "microServiceName": "ssoService",
+    "address": "localhost:8080",
+    "serviceLogName": "sso",
+    "publishingTopics": [
+        "keel-code.handle-otp",
+        "keel-backend.send-otp",
+        "keel-backend.forgot-password-otp"
+    ],
+    "subscribedTopics": {
+    },
+    "rpcRequestTopics": [
+        "keel-code.handle-larger-otp"
+    ],
+    "rpcSubscribedTopics": {
+    }
+}

@@ -1,0 +1,48 @@
+services:
+
+  mongo:
+    image: mongo:7
+    container_name: keel_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: keelBackend
+
+  redis:
+    image: redis:7-alpine
+    container_name: keel_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 60 1 --loglevel warning
+
+  nats:
+    image: nats:2-alpine
+    container_name: keel_nats
+    restart: unless-stopped
+    ports:
+      - "4222:4222"   # client connections
+      - "8222:8222"   # HTTP monitoring
+    command: ["--http_port", "8222"]
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.8
+    container_name: keel_meilisearch
+    restart: unless-stopped
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/meili_data
+    environment:
+      MEILI_MASTER_KEY: local-dev-key
+      MEILI_ENV: development
+
+volumes:
+  mongo_data:
+  redis_data:
+  meili_data:

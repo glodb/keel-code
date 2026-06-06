@@ -1,0 +1,38 @@
+{
+    "notificationSender":{
+        "maxConnections":1000
+    },
+    "payment":{
+        "maxConnections":1000
+    },
+    "cacheType": "redis",
+    "meilisearch": {
+        "host": "http://meilisearch.meilisearch.svc.cluster.local:7700",
+        "apikey": ""
+    },
+    "publisherBatchSize": 100,
+    "isProduction": false,
+    "registeredTopics": [
+        "keel-code.handle-otp",
+        "keel-code.handle-larger-otp"
+    ],
+    "printWarning": true,
+    "apiPrefix": "/api",
+    "dbBatchSize": 100,
+    "printInfo": true,
+    "pageSize": 10,
+    "maxPageSize": 500,
+    "redisSeprator": "_",
+    "writeError": true,
+    "setLock": "set_lock",
+    "rpcRequestExpirySeconds": 100,
+    "migrationsPath":"config/migrations",
+    "softDeleteCollectionPrefix":"_deleted",
+    "softDeletionKey": "deletedAt",
+    "deletedByKey": "deletedBy",
+    "deletedByPhoneKey": "deletedByPhone",
+    "softDeleteField":"deletedAt",
+    "cacheContextTimeout": 10,
+    "useTracing": false
+
+}

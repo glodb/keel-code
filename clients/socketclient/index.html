@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Keel WebSocket Test Client</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.3.1/socket.io.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 0.75rem; font-weight: 600; }
+    input, button, textarea { width: 100%; box-sizing: border-box; margin-top: 0.25rem; padding: 0.5rem; }
+    button { cursor: pointer; margin-top: 0.75rem; }
+    #log { background: #111; color: #eee; min-height: 280px; padding: 1rem; overflow-y: auto; font-family: monospace; font-size: 13px; white-space: pre-wrap; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .status { padding: 0.5rem; border-radius: 4px; margin-bottom: 1rem; }
+    .status.ok { background: #e6ffed; color: #046; }
+    .status.bad { background: #ffecec; color: #600; }
+  </style>
+</head>
+<body>
+  <h1>Keel WebSocket Test Client</h1>
+  <p>Connects to the websocket service at <code id="endpoint">http://localhost:8090</code> (Socket.IO on <code>/socket.io/</code>).</p>
+
+  <div id="status" class="status bad">Disconnected</div>
+
+  <label>Server URL
+    <input id="serverUrl" value="http://localhost:8090" />
+  </label>
+
+  <div class="row">
+    <label>User ID (optional — sent on identify)
+      <input id="userId" placeholder="leave empty to use server-assigned id" />
+    </label>
+    <label>Room ID
+      <input id="roomId" value="lobby" />
+    </label>
+  </div>
+
+  <button id="connectBtn">Connect</button>
+  <button id="disconnectBtn" disabled>Disconnect</button>
+  <button id="joinBtn" disabled>Join Room</button>
+
+  <label>Message
+    <textarea id="message" rows="3" placeholder="Type a chat message"></textarea>
+  </label>
+  <button id="sendChatBtn" disabled>Send chat event</button>
+  <button id="sendSocketMessageBtn" disabled>Send socketMessage event</button>
+
+  <h2>Log</h2>
+  <div id="log"></div>
+
+  <script>
+    let socket = null;
+    let myUserId = '';
+
+    const logEl = document.getElementById('log');
+    const statusEl = document.getElementById('status');
+
+    function log(msg, data) {
+      const line = data !== undefined
+        ? `[${new Date().toLocaleTimeString()}] ${msg} ${JSON.stringify(data, null, 2)}`
+        : `[${new Date().toLocaleTimeString()}] ${msg}`;
+      logEl.textContent += line + '\n';
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function setConnected(connected) {
+      statusEl.textContent = connected ? `Connected as ${myUserId || '…'}` : 'Disconnected';
+      statusEl.className = 'status ' + (connected ? 'ok' : 'bad');
+      document.getElementById('connectBtn').disabled = connected;
+      document.getElementById('disconnectBtn').disabled = !connected;
+      document.getElementById('joinBtn').disabled = !connected;
+      document.getElementById('sendChatBtn').disabled = !connected;
+      document.getElementById('sendSocketMessageBtn').disabled = !connected;
+    }
+
+    function joinRoom() {
+      const roomId = document.getElementById('roomId').value.trim();
+      if (!roomId || !socket) return;
+      socket.emit('joinRoom', { roomId });
+      log('emit joinRoom', { roomId });
+    }
+
+    function wireSocket(sock) {
+      sock.on('connect', () => {
+        log('connect', { id: sock.id });
+        setConnected(true);
+      });
+
+      sock.on('disconnect', (reason) => {
+        log('disconnect', { reason });
+        setConnected(false);
+      });
+
+      sock.on('connected', (data) => {
+        log('event: connected', data);
+        if (data && data.data && data.data.userId) {
+          myUserId = data.data.userId;
+          setConnected(true);
+          const customId = document.getElementById('userId').value.trim();
+          if (customId) {
+            sock.emit('identify', { userId: customId });
+          }
+          joinRoom();
+        }
+      });
+
+      sock.on('identified', (data) => log('event: identified', data));
+      sock.on('joined', (data) => log('event: joined', data));
+      sock.on('chat', (data) => log('event: chat', data));
+      sock.on('socketMessage', (data) => log('event: socketMessage', data));
+      sock.on('ack', (data) => log('event: ack', data));
+      sock.on('error', (data) => log('event: error', data));
+    }
+
+    document.getElementById('connectBtn').onclick = () => {
+      const url = document.getElementById('serverUrl').value.trim();
+      document.getElementById('endpoint').textContent = url;
+      if (socket) socket.disconnect();
+      socket = io(url, { transports: ['websocket', 'polling'] });
+      wireSocket(socket);
+      log('connecting to ' + url);
+    };
+
+    document.getElementById('disconnectBtn').onclick = () => {
+      if (socket) socket.disconnect();
+    };
+
+    document.getElementById('joinBtn').onclick = joinRoom;
+
+    document.getElementById('sendChatBtn').onclick = () => {
+      const roomId = document.getElementById('roomId').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const payload = { roomId, message };
+      socket.emit('chat', payload);
+      log('emit chat', payload);
+    };
+
+    document.getElementById('sendSocketMessageBtn').onclick = () => {
+      const roomId = document.getElementById('roomId').value.trim();
+      const content = document.getElementById('message').value.trim();
+      const payload = { roomId, content };
+      socket.emit('socketMessage', payload);
+      log('emit socketMessage', payload);
+    };
+  </script>
+</body>
+</html>
